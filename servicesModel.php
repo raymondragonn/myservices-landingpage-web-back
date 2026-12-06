@@ -19,15 +19,15 @@ class ServicesModel {
             $mail->isSMTP();
             $mail->Host       = 'smtp.gmail.com';
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'raymondragon8@gmail.com'; // Cambiar por tu email
-            $mail->Password   = 'jtno gpsj lyxj npuv'; // Cambiar por tu contraseña de aplicación
+            $mail->Username   = getenv('SMTP_USER');
+            $mail->Password   = getenv('SMTP_PASS'); // contraseña de aplicación
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port       = 587;
             $mail->SMTPKeepAlive = true;
 
             // Remitente y destinatario
             $mail->setFrom($data['email'], $data['name']);
-            $mail->addAddress('raymondragon8@gmail.com', 'Ray Mondragon');
+            $mail->addAddress(getenv('SMTP_USER'), 'Ray Mondragon');
 
             // Configuración del contenido del correo
             $mail->isHTML(true);

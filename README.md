@@ -22,7 +22,7 @@ composer install
 php -S localhost:8000
 ```
 
-Configure the SMTP host, user, app password and recipient in `servicesModel.php`, then point the front end's `apiLocal` to this endpoint.
+Set the environment variables `SMTP_USER` (Gmail address, also the recipient) and `SMTP_PASS` (Gmail app password), e.g. `SMTP_USER=... SMTP_PASS=... php -S localhost:8000` or `SetEnv` in Apache, then point the front end's `apiLocal` to this endpoint.
 
 ```bash
 curl -X POST http://localhost:8000/index.php \
